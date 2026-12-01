@@ -12,9 +12,9 @@
 | :---: | :--- | :--- | :---: |
 | 1 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 撒娇哄主人长句（~17s） | [▶️ 试听 01_speak_chat_demo.mp3](demos/01_speak_chat_demo.mp3) |
 | 2 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 满血大肥鱼俏皮自夸（~15s） | [▶️ 试听 02_speak_brag_demo.mp3](demos/02_speak_brag_demo.mp3) |
-| 3 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《潮汐》35s 纯干声（无伴奏） | [▶️ 试听 03_sing_chaoxi_dry.mp3](demos/03_sing_chaoxi_dry.mp3) |
-| 4 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《起风了》35s 纯干声（无伴奏） | [▶️ 试听 04_sing_qifengle_dry.mp3](demos/04_sing_qifengle_dry.mp3) |
-| 5 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《暖暖》35s 纯干声（无伴奏） | [▶️ 试听 05_sing_nuannuan_dry.mp3](demos/05_sing_nuannuan_dry.mp3) |
+| 3 | 🎵 **无伴奏干声清唱（RVC v2 少女融合版）** | 《雨爱》35s 纯干声（无伴奏 · 0 混响） | [▶️ 试听 03_sing_yuai_dry.mp3](demos/03_sing_yuai_dry.mp3) |
+| 4 | 🎵 **无伴奏干声清唱（RVC v2 少女融合版）** | 《起风了》35s 纯干声（低音区稳 · 0 电音） | [▶️ 试听 04_sing_qifengle_dry.mp3](demos/04_sing_qifengle_dry.mp3) |
+| 5 | 🎵 **无伴奏干声清唱（RVC v2 少女融合版）** | 《暖暖》35s 纯干声（软萌甜歌 · 0 混响） | [▶️ 试听 05_sing_nuannuan_dry.mp3](demos/05_sing_nuannuan_dry.mp3) |
 
 ---
 
@@ -36,7 +36,7 @@
 | `demos/` | ~2.3 MB | 5 条说话与无伴奏清唱真实生成效果试听（MP3） |
 | `speaking_indextts/dafeiyu_ref_merged.wav` | 0.49 MB | **说话主音色母带**（10.7s，`F0 ≈ 416 Hz`，锁死圆润软萌少女音色） |
 | `speaking_indextts/dafeiyu_emo_lively.wav` | 0.65 MB | **说话语气驱动母带**（14.16s，注入元气俏皮与灵动语速） |
-| `singing_rvc_v2_girl/my_dafeiyu_v2_80e_1440s.pth` | 52.62 MB | **唱歌少女版 RVC v2 权重**（40kHz / HiFi-GAN / RMVPE / ContentVec） |
+| `singing_rvc_v2_girl/dafeiyu_girl_v2_blend50.pth` | 52.61 MB | **唱歌少女融合版 RVC v2 权重**（50% 萌音少女 + 50% 宽音域纯净版融合，兼顾甜度与低音稳定性，40kHz / HiFi-GAN / RMVPE / ContentVec） |
 | `singing_rvc_v2_girl/my_dafeiyu_v2.index` | 44.86 MB | **唱歌少女版 FAISS 检索索引** |
 | `tools/vocal_mixer.py` | 7.6 KB | 软件防喷罩（消 `d/t/b/p` 爆破啪声）+ 自适应响度 + `crystal` 极净融合混音脚本 |
 | `examples/speak_demo.py` | 1.5 KB | IndexTTS-2.5 双参考说话 Python 示例 |
@@ -84,16 +84,16 @@ python examples/speak_demo.py
 1. 打开 Applio 目录下的 `logs/` 文件夹，新建一个英文文件夹 `my_dafeiyu_v2`；
 2. 把本仓库 `singing_rvc_v2_girl/` 里的 **`.pth` 和 `.index` 两个文件** 复制进 `Applio/logs/my_dafeiyu_v2/`；
    > ⚠️ **重要**：模型路径和待转换音频路径中**不要包含中文**，否则 Windows 下的 FAISS 索引库会报错。
-3. 在 Applio 网页顶栏点 **Inference（推理）** → 点一下刷新按钮 → 选中 `my_dafeiyu_v2_80e_1440s.pth` 和 `my_dafeiyu_v2.index`；
+3. 在 Applio 网页顶栏点 **Inference（推理）** → 点一下刷新按钮 → 选中 `dafeiyu_girl_v2_blend50.pth` 和 `my_dafeiyu_v2.index`；
 4. 上传第 2 步分出来的 **纯人声干声**，按下方 **实测黄金参数** 填好后点 **Convert（转换）**：
 
 | 界面参数 | 推荐值 | 为什么要这样填 |
 | :--- | :---: | :--- |
 | **Pitch Extraction（音高算法）** | **`rmvpe`** | 唱功最稳、不跑调 |
-| **Search Feature Ratio（Index Rate）** | **`0.50`** | 兼顾软萌大肥鱼音色与自然咬字 |
+| **Search Feature Ratio（Index Rate）** | **`0.45`** | 融合版黄金值：既保留软萌少女甜度，又让低音过渡丝滑无毛刺 |
 | **Protect Voiceless Consonants（辅音保护）** | **`0.45`** | **必调！** 防止唱到 `d/t/b/p`（如 `dai/dao`）时出现喇叭爆破“啪”声 |
 | **Volume Envelope（响度包络）** | **`0.50`** | 贴合原唱轻重起伏 |
-| **Pitch（升降调 / 半音）** | 甜美女声 / 清唱：**`0`**<br>偏低女声：**`+2 ~ +3`**<br>低沉男声：**`+10 ~ +12`** | 按原唱性别和音域微调 |
+| **Pitch（升降调 / 半音）** | 女声 / 清唱：**`0`**<br>极低女声：**`+1 ~ +2`**<br>低沉男声：**`+10 ~ +12`** | 50/50 融合版已补齐低音盲区，绝大多数女声歌原调 `0` 即可稳唱 |
 
 ### 第 4 步：把转换后的大肥鱼干声跟原伴奏合在一起
 - **最简单法（剪映 / Audacity）**：把第 3 步导出的大肥鱼干声和第 2 步的纯伴奏拖进剪映两条音轨对齐，给干声加一点点轻微混响并把人声音量调到与伴奏平衡，导出即可。
@@ -106,13 +106,14 @@ python examples/speak_demo.py
 
 ---
 
-## ❓ 新手最常遇到的 5 个坑
+## ❓ 新手最常遇到的 6 个坑
 
 1. **报错打不开 `.index` 文件**：99% 是路径带了中文或空格，把模型和音频挪到纯英文路径（如 `D:\rvc_work\`）即可解决。
-2. **显存不够 / 运行很慢**：IndexTTS-2.5 请务必开启 **FP16 / BF16** 且关闭 `use_qwen_emo`（省 1.3 GB 显存）；RVC 推理仅需 ~1.5 GB 显存。
-3. **唱男声歌声音怪怪的**：男声一定要把 **Pitch 升调到 `+10` 或 `+12`（升一个八度）**，不能填 `0`。
-4. **为什么不拿 RVC 直接做日常说话？**：RVC 只换音色不换说话节奏，拿普通 TTS 转 RVC 会保留播音腔；日常聊天请用本仓库的 **IndexTTS-2.5 双参考母带**。
-5. **混音脚本提示找不到 `ffmpeg`**：Windows 在终端运行 `winget install Gyan.FFmpeg` 后重启终端即可。
+2. **转换后个别尾音出现电音 / 扭曲**：通常不是模型问题，而是原唱干声里**混响太重**或**自带双声部叠唱和声**（RVC 是单音轨声码器，同时输入两个音高必然拍频失真）。建议在 UVR5 里先用 **Dereverb / Mel-Band Roformer 去混响** + **去和声（Karaoke）** 抽出纯净单人声主唱，再送进 RVC，最后用 `vocal_mixer.py` 补回细腻混响。
+3. **显存不够 / 运行很慢**：IndexTTS-2.5 请务必开启 **FP16 / BF16** 且关闭 `use_qwen_emo`（省 1.3 GB 显存）；RVC 推理仅需 ~1.5 GB 显存。
+4. **唱男声歌声音怪怪的**：男声一定要把 **Pitch 升调到 `+10` 或 `+12`（升一个八度）**，不能填 `0`。
+5. **为什么不拿 RVC 直接做日常说话？**：RVC 只换音色不换说话节奏，拿普通 TTS 转 RVC 会保留播音腔；日常聊天请用本仓库的 **IndexTTS-2.5 双参考母带**。
+6. **混音脚本提示找不到 `ffmpeg`**：Windows 在终端运行 `winget install Gyan.FFmpeg` 后重启终端即可。
 
 ---
 
