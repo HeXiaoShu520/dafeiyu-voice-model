@@ -6,14 +6,15 @@
 
 ## 🎧 效果试听（先听为快！）
 
-> 💡 GitHub 网页不支持在 Markdown 里直接嵌播放器，**点击下方链接即可跳转到 GitHub 音频预览页直接播放或下载试听**（全部采用无版权/公版/原创台词，放心试听）：
+> 💡 GitHub 网页不支持在 Markdown 里直接嵌播放器，**点击下方链接即可跳转到 GitHub 音频预览页直接播放或下载试听**（唱歌试听均为无伴奏纯干声，最直观展示模型纯净度）：
 
 | 序号 | 效果类型 | 试听内容 | 点击试听 |
 | :---: | :--- | :--- | :---: |
-| 1 | 💬 **日常说话（调优 C 解耦版）** | 撒娇哄主人长句（~17s） | [▶️ 试听 01_speak_chat_demo.mp3](demos/01_speak_chat_demo.mp3) |
-| 2 | 💬 **日常说话（调优 C 解耦版）** | 满血大肥鱼俏皮自夸（~15s） | [▶️ 试听 02_speak_brag_demo.mp3](demos/02_speak_brag_demo.mp3) |
-| 3 | 🎵 **无伴奏清唱（RVC v2 少女版）** | 纯干声清唱《小星星》（~15s） | [▶️ 试听 03_sing_twinkle_star_acappella.mp3](demos/03_sing_twinkle_star_acappella.mp3) |
-| 4 | 🎵 **带伴奏翻唱（RVC v2 + 极净融合）** | 轻快甜歌《摇摆小甜歌》（~35s） | [▶️ 试听 04_sing_swing_crystal_mix.mp3](demos/04_sing_swing_crystal_mix.mp3) |
+| 1 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 撒娇哄主人长句（~17s） | [▶️ 试听 01_speak_chat_demo.mp3](demos/01_speak_chat_demo.mp3) |
+| 2 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 满血大肥鱼俏皮自夸（~15s） | [▶️ 试听 02_speak_brag_demo.mp3](demos/02_speak_brag_demo.mp3) |
+| 3 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《潮汐》35s 纯干声（无伴奏） | [▶️ 试听 03_sing_chaoxi_dry.mp3](demos/03_sing_chaoxi_dry.mp3) |
+| 4 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《起风了》35s 纯干声（无伴奏） | [▶️ 试听 04_sing_qifengle_dry.mp3](demos/04_sing_qifengle_dry.mp3) |
+| 5 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《暖暖》35s 纯干声（无伴奏） | [▶️ 试听 05_sing_nuannuan_dry.mp3](demos/05_sing_nuannuan_dry.mp3) |
 
 ---
 
@@ -32,7 +33,7 @@
 
 | 目录 / 文件 | 大小 | 用途 |
 | :--- | :---: | :--- |
-| `demos/` | ~1.4 MB | 4 条说话与唱歌真实生成效果试听（MP3） |
+| `demos/` | ~2.3 MB | 5 条说话与无伴奏清唱真实生成效果试听（MP3） |
 | `speaking_indextts/dafeiyu_ref_merged.wav` | 0.49 MB | **说话主音色母带**（10.7s，`F0 ≈ 416 Hz`，锁死圆润软萌少女音色） |
 | `speaking_indextts/dafeiyu_emo_lively.wav` | 0.65 MB | **说话语气驱动母带**（14.16s，注入元气俏皮与灵动语速） |
 | `singing_rvc_v2_girl/my_dafeiyu_v2_80e_1440s.pth` | 52.62 MB | **唱歌少女版 RVC v2 权重**（40kHz / HiFi-GAN / RMVPE / ContentVec） |
