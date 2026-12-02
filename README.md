@@ -12,9 +12,9 @@
 | :---: | :--- | :--- | :---: |
 | 1 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 撒娇哄主人长句（~17s） | [▶️ 试听 01_speak_chat_demo.mp3](demos/01_speak_chat_demo.mp3) |
 | 2 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 满血大肥鱼俏皮自夸（~15s） | [▶️ 试听 02_speak_brag_demo.mp3](demos/02_speak_brag_demo.mp3) |
-| 3 | 🎵 **无伴奏干声清唱（RVC v2 少女融合版）** | 《雨爱》35s 纯干声（无伴奏 · 0 混响） | [▶️ 试听 03_sing_yuai_dry.mp3](demos/03_sing_yuai_dry.mp3) |
-| 4 | 🎵 **无伴奏干声清唱（RVC v2 少女融合版）** | 《起风了》35s 纯干声（低音区稳 · 0 电音） | [▶️ 试听 04_sing_qifengle_dry.mp3](demos/04_sing_qifengle_dry.mp3) |
-| 5 | 🎵 **无伴奏干声清唱（RVC v2 少女融合版）** | 《暖暖》35s 纯干声（软萌甜歌 · 0 混响） | [▶️ 试听 05_sing_nuannuan_dry.mp3](demos/05_sing_nuannuan_dry.mp3) |
+| 3 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《雨爱》35s 纯干声（无伴奏 · 0 混响） | [▶️ 试听 03_sing_yuai_dry.mp3](demos/03_sing_yuai_dry.mp3) |
+| 4 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《起风了》35s 纯干声（去混响输入 · 0 混响） | [▶️ 试听 04_sing_qifengle_dry.mp3](demos/04_sing_qifengle_dry.mp3) |
+| 5 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《暖暖》35s 纯干声（软萌甜歌 · 0 混响） | [▶️ 试听 05_sing_nuannuan_dry.mp3](demos/05_sing_nuannuan_dry.mp3) |
 
 ---
 
@@ -36,9 +36,9 @@
 | `demos/` | ~2.3 MB | 5 条说话与无伴奏清唱真实生成效果试听（MP3） |
 | `speaking_indextts/dafeiyu_ref_merged.wav` | 0.49 MB | **说话主音色母带**（10.7s，`F0 ≈ 416 Hz`，锁死圆润软萌少女音色） |
 | `speaking_indextts/dafeiyu_emo_lively.wav` | 0.65 MB | **说话语气驱动母带**（14.16s，注入元气俏皮与灵动语速） |
-| `singing_rvc_v2_girl/dafeiyu_girl_v2_blend50.pth` | 52.61 MB | **唱歌少女融合版 RVC v2 权重**（50% 萌音少女 + 50% 宽音域纯净版融合，兼顾甜度与低音稳定性，40kHz / HiFi-GAN / RMVPE / ContentVec） |
+| `singing_rvc_v2_girl/my_dafeiyu_v2_80e_1440s.pth` | 52.62 MB | **唱歌纯正少女版 RVC v2 权重**（软萌幼态还原度最高，40kHz / HiFi-GAN / RMVPE / ContentVec） |
 | `singing_rvc_v2_girl/my_dafeiyu_v2.index` | 44.86 MB | **唱歌少女版 FAISS 检索索引** |
-| `tools/vocal_mixer.py` | 7.6 KB | 软件防喷罩（消 `d/t/b/p` 爆破啪声）+ 自适应响度 + `crystal` 极净融合混音脚本 |
+| `tools/vocal_mixer.py` | 7.6 KB | 软件防喷罩（消 `d/t/b/p` 爆破啪声）+ 自适应响度 + 混音脚本（默认 `dry` 纯干直混，可选 `crystal` / `dreamy`） |
 | `examples/speak_demo.py` | 1.5 KB | IndexTTS-2.5 双参考说话 Python 示例 |
 | `examples/mix_song_demo.py` | 1.3 KB | RVC 干声 + 伴奏极净融合混音一键脚本 |
 
@@ -84,25 +84,25 @@ python examples/speak_demo.py
 1. 打开 Applio 目录下的 `logs/` 文件夹，新建一个英文文件夹 `my_dafeiyu_v2`；
 2. 把本仓库 `singing_rvc_v2_girl/` 里的 **`.pth` 和 `.index` 两个文件** 复制进 `Applio/logs/my_dafeiyu_v2/`；
    > ⚠️ **重要**：模型路径和待转换音频路径中**不要包含中文**，否则 Windows 下的 FAISS 索引库会报错。
-3. 在 Applio 网页顶栏点 **Inference（推理）** → 点一下刷新按钮 → 选中 `dafeiyu_girl_v2_blend50.pth` 和 `my_dafeiyu_v2.index`；
+3. 在 Applio 网页顶栏点 **Inference（推理）** → 点一下刷新按钮 → 选中 `my_dafeiyu_v2_80e_1440s.pth` 和 `my_dafeiyu_v2.index`；
 4. 上传第 2 步分出来的 **纯人声干声**，按下方 **实测黄金参数** 填好后点 **Convert（转换）**：
 
 | 界面参数 | 推荐值 | 为什么要这样填 |
 | :--- | :---: | :--- |
 | **Pitch Extraction（音高算法）** | **`rmvpe`** | 唱功最稳、不跑调 |
-| **Search Feature Ratio（Index Rate）** | **`0.45`** | 融合版黄金值：既保留软萌少女甜度，又让低音过渡丝滑无毛刺 |
+| **Search Feature Ratio（Index Rate）** | **`0.50`**（陌生人声翻唱可拉到 `0.65~0.75`） | 还原最纯正软萌大肥鱼少女音色 |
 | **Protect Voiceless Consonants（辅音保护）** | **`0.45`** | **必调！** 防止唱到 `d/t/b/p`（如 `dai/dao`）时出现喇叭爆破“啪”声 |
 | **Volume Envelope（响度包络）** | **`0.50`** | 贴合原唱轻重起伏 |
-| **Pitch（升降调 / 半音）** | 女声 / 清唱：**`0`**<br>极低女声：**`+1 ~ +2`**<br>低沉男声：**`+10 ~ +12`** | 50/50 融合版已补齐低音盲区，绝大多数女声歌原调 `0` 即可稳唱 |
+| **Pitch（升降调 / 半音）** | 高甜女声 / 清唱：**`0`**<br>偏低女声：**`+2 ~ +3`**<br>低沉男声：**`+10 ~ +12`** | 把音区落进大肥鱼本命少女音区（`~380 Hz`）还原度最高 |
 
 ### 第 4 步：把转换后的大肥鱼干声跟原伴奏合在一起
-- **最简单法（剪映 / Audacity）**：把第 3 步导出的大肥鱼干声和第 2 步的纯伴奏拖进剪映两条音轨对齐，给干声加一点点轻微混响并把人声音量调到与伴奏平衡，导出即可。
-- **进阶录音棚极净融合法（推荐，0.4 秒全自动）**：运行本仓库自带的极净混音脚本，自动防爆破 + 自动对齐原唱音量 + 避让混响 + 伴奏中频让位，彻底消除“干声浮在音乐外面”的割裂感：
+- **最简单法（剪映 / Audacity）**：把第 3 步导出的大肥鱼干声和第 2 步的纯伴奏拖进剪映两条音轨对齐，把人声音量调到与伴奏平衡，直接干混导出即可。
+- **进阶防爆破自动混音法（推荐，0.4 秒全自动）**：运行本仓库自带的混音脚本，自动软件防喷罩 + 自适应对齐原唱音量 + 防削波（默认 `dry` 纯干直混 0 混响，如需空间感可切 `crystal` 或 `dreamy`）：
   ```bash
   pip install soundfile numpy scipy librosa pedalboard
-  python examples/mix_song_demo.py 大肥鱼干声.wav 伴奏.wav 大肥鱼成品.mp3 原唱人声.wav crystal
+  python examples/mix_song_demo.py 大肥鱼干声.wav 伴奏.wav 大肥鱼成品.mp3 原唱人声.wav dry
   ```
-  支持 3 档预设：`crystal`（极净融合，默认推荐）/ `dreamy`（柔和梦幻，适合古风钢琴慢歌）/ `dry`（纯干直混）。
+  支持 3 档预设：`dry`（纯干直混 0 混响，默认推荐）/ `crystal`（极净避让混响）/ `dreamy`（柔和梦幻，适合古风钢琴慢歌）。
 
 ---
 

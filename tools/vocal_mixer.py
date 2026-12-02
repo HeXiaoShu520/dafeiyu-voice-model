@@ -2,11 +2,10 @@
 """录音棚级人声极净融合与自适应响度混音模块。
 
 支持 3 档混音预设 (preset)：
-- crystal (默认): 极净融合 —— 100% 清脆干声本体 + 40ms 预延迟侧链避让混响 (Ducking Reverb)
-                  + Abbey Road 550~4500Hz 混响裁剪 + 伴奏 2.2kHz 动态中频口袋让位，
-                  兼顾纯净人声爽感与自然空间融合，适合 90% 流行/甜歌/ACG/民谣。
+- dry (默认):     纯干直混 —— 0 混响，保留软件防喷罩、自适应响度配平与总线防削波，原汁原味清脆贴耳。
+- crystal:        极净融合 —— 100% 清脆干声本体 + 40ms 预延迟侧链避让混响 (Ducking Reverb)
+                  + Abbey Road 550~4500Hz 混响裁剪 + 伴奏 2.2kHz 动态中频口袋让位。
 - dreamy:         柔和梦幻 —— 稍多一点立体声尾音空间感，适合极简钢琴/古风慢抒情。
-- dry:            纯干直混 —— 仅做自适应响度配平与总线防削波，不加空间混响。
 """
 
 from __future__ import annotations
@@ -72,11 +71,11 @@ def mix_vocal_with_bgm_adaptive(
     bgm_wav: str | Path,
     out_mp3: str | Path,
     orig_vocal_wav: str | Path | None = None,
-    preset: str = "crystal",
+    preset: str = "dry",
     vocal_offset_db: float = -0.3,
     bitrate: str = "256k",
 ) -> Path:
-    """将 RVC 干声以自适应响度 + 极净融合混音链自然融入伴奏并输出 MP3。"""
+    """将 RVC 干声以自适应响度 + 防爆破混音链自然融入伴奏并输出 MP3（默认 dry 纯干直混）。"""
     from pedalboard import (
         Compressor,
         HighShelfFilter,
@@ -91,7 +90,7 @@ def mix_vocal_with_bgm_adaptive(
     rvc_vocal_wav = Path(rvc_vocal_wav)
     bgm_wav = Path(bgm_wav)
     out_mp3 = Path(out_mp3)
-    preset = (preset or "crystal").strip().lower()
+    preset = (preset or "dry").strip().lower()
 
     bgm, sr = sf.read(str(bgm_wav), dtype="float32")
     bgm = _to_stereo(bgm)

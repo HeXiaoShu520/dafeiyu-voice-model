@@ -30,7 +30,7 @@ def main() -> None:
     bgm = Path(sys.argv[2])
     out_mp3 = Path(sys.argv[3])
     orig_vocal = Path(sys.argv[4]) if len(sys.argv) >= 5 and sys.argv[4] else None
-    preset = sys.argv[5] if len(sys.argv) >= 6 else "crystal"
+    preset = sys.argv[5] if len(sys.argv) >= 6 else "dry"
 
     mix_vocal_with_bgm_adaptive(
         rvc_vocal_wav=rvc_vocal,
