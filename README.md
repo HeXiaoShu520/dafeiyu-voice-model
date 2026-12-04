@@ -12,9 +12,9 @@
 | :---: | :--- | :--- | :---: |
 | 1 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 撒娇哄主人长句（~17s） | [▶️ 试听 01_speak_chat_demo.mp3](demos/01_speak_chat_demo.mp3) |
 | 2 | 💬 **日常说话（IndexTTS-2.5 音色/情绪解耦）** | 满血大肥鱼俏皮自夸（~15s） | [▶️ 试听 02_speak_brag_demo.mp3](demos/02_speak_brag_demo.mp3) |
-| 3 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《雨爱》35s 纯干声（无伴奏 · 0 混响） | [▶️ 试听 03_sing_yuai_dry.mp3](demos/03_sing_yuai_dry.mp3) |
-| 4 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《起风了》35s 纯干声（去混响输入 · 0 混响） | [▶️ 试听 04_sing_qifengle_dry.mp3](demos/04_sing_qifengle_dry.mp3) |
-| 5 | 🎵 **无伴奏干声清唱（RVC v2 少女版）** | 《暖暖》35s 纯干声（软萌甜歌 · 0 混响） | [▶️ 试听 05_sing_nuannuan_dry.mp3](demos/05_sing_nuannuan_dry.mp3) |
+| 3 | 🎵 **无伴奏干声清唱（RVC v2 纯血全音域少女版 v8）** | 《雨爱》35s 纯干声（无伴奏 · 0 混响 · `idx=0.60`） | [▶️ 试听 03_sing_yuai_dry.mp3](demos/03_sing_yuai_dry.mp3) |
+| 4 | 🎵 **无伴奏干声清唱（RVC v2 纯血全音域少女版 v8）** | 《起风了》35s 纯干声（去混响输入 · 低音无电音 · 0 混响） | [▶️ 试听 04_sing_qifengle_dry.mp3](demos/04_sing_qifengle_dry.mp3) |
+| 5 | 🎵 **无伴奏干声清唱（RVC v2 纯血全音域少女版 v8）** | 《暖暖》35s 纯干声（软萌甜歌 · 0 混响） | [▶️ 试听 05_sing_nuannuan_dry.mp3](demos/05_sing_nuannuan_dry.mp3) |
 
 ---
 
@@ -29,15 +29,15 @@
 
 ---
 
-## 📦 仓库文件清单（总计 ~100 MB）
+## 📦 仓库文件清单（总计 ~122 MB，全文件 < 100 MB 免 LFS 直下）
 
 | 目录 / 文件 | 大小 | 用途 |
 | :--- | :---: | :--- |
 | `demos/` | ~2.3 MB | 5 条说话与无伴奏清唱真实生成效果试听（MP3） |
 | `speaking_indextts/dafeiyu_ref_merged.wav` | 0.49 MB | **说话主音色母带**（10.7s，`F0 ≈ 416 Hz`，锁死圆润软萌少女音色） |
 | `speaking_indextts/dafeiyu_emo_lively.wav` | 0.65 MB | **说话语气驱动母带**（14.16s，注入元气俏皮与灵动语速） |
-| `singing_rvc_v2_girl/my_dafeiyu_v2_80e_1440s.pth` | 52.62 MB | **唱歌纯正少女版 RVC v2 权重**（软萌幼态还原度最高，40kHz / HiFi-GAN / RMVPE / ContentVec） |
-| `singing_rvc_v2_girl/my_dafeiyu_v2.index` | 44.86 MB | **唱歌少女版 FAISS 检索索引** |
+| `singing_rvc_v2_girl/my_dafeiyu_v8_pure_balanced_50e_2050s.pth` | 52.63 MB | **唱歌纯血全音域少女版 RVC v2 权重**（v8_50e，100% 纯血大肥鱼语料 `80/9/11` 平衡配比，覆盖 `180–600 Hz` 低音无电音 + 高音清甜，40kHz / HiFi-GAN / RMVPE / ContentVec） |
+| `singing_rvc_v2_girl/my_dafeiyu_v8_pure_balanced.index` | 66.28 MB | **唱歌纯血全音域少女版 FAISS 检索索引**（22,000 聚类中心，高保真且检索更快） |
 | `tools/vocal_mixer.py` | 7.6 KB | 软件防喷罩（消 `d/t/b/p` 爆破啪声）+ 自适应响度 + 混音脚本（默认 `dry` 纯干直混，可选 `crystal` / `dreamy`） |
 | `examples/speak_demo.py` | 1.5 KB | IndexTTS-2.5 双参考说话 Python 示例 |
 | `examples/mix_song_demo.py` | 1.3 KB | RVC 干声 + 伴奏极净融合混音一键脚本 |
@@ -81,19 +81,19 @@ python examples/speak_demo.py
   ```
 
 ### 第 3 步：把大肥鱼模型放进 Applio 并一键换声
-1. 打开 Applio 目录下的 `logs/` 文件夹，新建一个英文文件夹 `my_dafeiyu_v2`；
-2. 把本仓库 `singing_rvc_v2_girl/` 里的 **`.pth` 和 `.index` 两个文件** 复制进 `Applio/logs/my_dafeiyu_v2/`；
+1. 打开 Applio 目录下的 `logs/` 文件夹，新建一个英文文件夹 `my_dafeiyu_v8_pure_balanced`；
+2. 把本仓库 `singing_rvc_v2_girl/` 里的 **`.pth` 和 `.index` 两个文件** 复制进 `Applio/logs/my_dafeiyu_v8_pure_balanced/`；
    > ⚠️ **重要**：模型路径和待转换音频路径中**不要包含中文**，否则 Windows 下的 FAISS 索引库会报错。
-3. 在 Applio 网页顶栏点 **Inference（推理）** → 点一下刷新按钮 → 选中 `my_dafeiyu_v2_80e_1440s.pth` 和 `my_dafeiyu_v2.index`；
+3. 在 Applio 网页顶栏点 **Inference（推理）** → 点一下刷新按钮 → 选中 `my_dafeiyu_v8_pure_balanced_50e_2050s.pth` 和 `my_dafeiyu_v8_pure_balanced.index`；
 4. 上传第 2 步分出来的 **纯人声干声**，按下方 **实测黄金参数** 填好后点 **Convert（转换）**：
 
 | 界面参数 | 推荐值 | 为什么要这样填 |
 | :--- | :---: | :--- |
 | **Pitch Extraction（音高算法）** | **`rmvpe`** | 唱功最稳、不跑调 |
-| **Search Feature Ratio（Index Rate）** | **`0.80`**（若偶发偏紧可微调至 `0.55~0.70`） | 强锁定纯正软萌大肥鱼少女音色，不同歌曲音色更统一 |
+| **Search Feature Ratio（Index Rate）** | **`0.60`**（柔和取 `0.50`，更浓取 `0.70`） | 兼顾纯血大肥鱼少女音色还原与全音域顺滑吐字 |
 | **Protect Voiceless Consonants（辅音保护）** | **`0.45`** | **必调！** 防止唱到 `d/t/b/p`（如 `dai/dao`）时出现喇叭爆破“啪”声 |
 | **Volume Envelope（响度包络）** | **`0.50`** | 贴合原唱轻重起伏 |
-| **Pitch（升降调 / 半音）** | 高甜女声 / 清唱：**`0`**<br>偏低女声：**`+2 ~ +3`**<br>低沉男声：**`+10 ~ +12`** | 把音区落进大肥鱼本命少女音区（`~380 Hz`）还原度最高 |
+| **Pitch（升降调 / 半音）** | 女声原调：**`0`**（低音区已覆盖无需硬升调）<br>低沉男声：**`+10 ~ +12`** | 纯血 `v8` 已补齐 `180–250 Hz` 低音区，女声歌直接原调 `0` 即可 |
 
 ### 第 4 步：把转换后的大肥鱼干声跟原伴奏合在一起
 - **最简单法（剪映 / Audacity）**：把第 3 步导出的大肥鱼干声和第 2 步的纯伴奏拖进剪映两条音轨对齐，把人声音量调到与伴奏平衡，直接干混导出即可。
@@ -124,5 +124,9 @@ python examples/speak_demo.py
   - **参考音频来源**：
     - [《大肥鱼怎么养了一堆小鱼》](https://www.bilibili.com/video/BV1nj4t6JER2)
     - [《大肥鱼蒸馏了》](https://www.bilibili.com/video/BV1gA1SzWEus)
+    - [《大肥鱼冬天想给用户暖被窝~》](https://www.bilibili.com/video/BV1h81nzGEGv)
+    - [《大肥鱼：你见过我的用户吗？》](https://www.bilibili.com/video/BV1fVWU6cEPD)
+    - [《大肥鱼咬人了》](https://www.bilibili.com/video/BV1scxQ69Edi)
+    - [《完了，用户魔了！》](https://www.bilibili.com/video/BV1udav6eE77)
 - **使用规范**：请勿将本模型用于未经授权的商业牟利、冒充真人、造谣诽谤或任何违法违规用途；发布 AI 翻唱或二创视频时请遵守平台规范，主动标注 **AI 生成 / AI 翻唱** 并注明原曲及原作者出处。
 - **底层开源致谢**：[IndexTTS-2.5](https://github.com/index-tts/index-tts)、[Applio / RVC v2](https://github.com/IAHispano/Applio)、[UVR5](https://github.com/Anjok07/ultimatevocalremovergui)、[Demucs](https://github.com/facebookresearch/demucs)、[Pedalboard](https://github.com/spotify/pedalboard)。
